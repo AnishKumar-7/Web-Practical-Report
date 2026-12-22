@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; font-family: Arial, sans-serif; background: #f3f6fb; color: #1c2940; }
+    main { max-width: 850px; margin: auto; }
+    .panel { background: white; padding: 28px; margin-bottom: 22px; border-radius: 16px; box-shadow: 0 8px 28px #152c5012; }
+    h1, h2 { color: #174ea6; margin-top: 0; }
+    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid #c8d2e2; border-radius: 8px; font: inherit; }
+    fieldset { border: 1px solid #c8d2e2; border-radius: 8px; padding: 10px 13px; }
+    fieldset label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 4px 0; font-weight: 400; }
+    fieldset input { width: auto; }
+    .full { grid-column: 1 / -1; }
+    button { background: #174ea6; color: white; border: 0; padding: 12px 20px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #103b80; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border: 1px solid #d7dfeb; text-align: left; }
+    th { background: #eaf1ff; color: #174ea6; }
+    #notice { color: #17643a; font-weight: 700; }
+    @media (max-width: 600px) { form { grid-template-columns: 1fr; } .full { grid-column: auto; } .panel { padding: 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h1>Student Registration</h1>
+    <p>Fill in the details below to complete the demonstration form.</p>
+    <form id="registrationForm">
+      <div><label for="name">Full Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+() -]{8,15}" required></div>
+      <div><label for="dob">Date of Birth</label><input id="dob" name="dob" type="date" required></div>
+      <fieldset class="full">
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+        <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+      </fieldset>
+      <div class="full"><label for="course">Course</label>
+        <select id="course" name="course" required>
+          <option value="">Select a course</option>
+          <option>B.Tech CSE CORE</option><option>B.Tech CSE (AI &amp; ML)</option>
+          <option>BCA</option><option>BBA</option><option>B.Com</option>
+        </select>
+      </div>
+      <div class="full"><button type="submit">Submit Registration</button></div>
+    </form>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <h2>Student Records</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Roll Number</th><th>Course</th></tr></thead>
+      <tbody>
+        <tr><td>Aarav Sharma</td><td>RU-26-00112</td><td>B.Tech CSE</td></tr>
+        <tr><td>Priya Verma</td><td>RU-26-00234</td><td>BCA</td></tr>
+        <tr><td>Rahul Singh</td><td>RU-26-00356</td><td>BBA</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script>
+  document.getElementById("registrationForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    document.getElementById("notice").textContent =
+      "Form validated successfully. This practical demo does not send or save your data.";
+    this.reset();
+  });
+</script>
+</body>
+</html>

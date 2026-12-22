@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <p class="eyebrow">JAVASCRIPT PRACTICAL</p>
+    <h1>Simple Calculator</h1>
+    <p class="subtitle">Enter two numbers and choose an operation.</p>
+    <label for="number1">First number</label>
+    <input id="number1" type="number" step="any" placeholder="e.g. 24">
+    <label for="number2">Second number</label>
+    <input id="number2" type="number" step="any" placeholder="e.g. 6">
+    <div class="buttons">
+      <button data-operation="add">Add +</button>
+      <button data-operation="subtract">Subtract −</button>
+      <button data-operation="multiply">Multiply ×</button>
+      <button data-operation="divide">Divide ÷</button>
+    </div>
+    <section class="result-box" aria-live="polite">
+      <span>RESULT</span><output id="result">Your answer will appear here</output>
+    </section>
+    <button class="clear" id="clear" type="button">Clear</button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
